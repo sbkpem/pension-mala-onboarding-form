@@ -16,6 +16,7 @@
 </head>
 <body>
   <main class="card"><div class="bar"></div><header class="head"><img class="logo" src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/684b22e06236d9fe79c43c9f/844a472d9____jpg-removebg-preview.png" alt="פנסיון מלא"></header><section id="content" class="body"><div class="icon loading"></div><h1>מאשרים את ההצעה...</h1><p>נא להמתין מספר רגעים.</p></section><footer class="footer">פנסיון מלא · תפעול פנסיוני שעובד בשבילך</footer></main>
+  <script src="../net.js"></script>
   <script>
     const ENDPOINT='https://pension-flow-79c43c9f.base44.app/api/apps/684b22e06236d9fe79c43c9f/functions/approvePriceQuote';
     const content=document.getElementById('content');
@@ -24,13 +25,14 @@
       already_approved:['ok','✓','הצעת המחיר כבר אושרה','קישור להשלמת ההצטרפות כבר נשלח אליך באימייל.'],
       expired:['warn','!','תוקף ההצעה הסתיים','ניתן לפנות אלינו לקבלת הצעה מעודכנת.'],
       invalid:['bad','×','לא ניתן לאשר את ההצעה','הקישור אינו תקין. ניתן לפנות אלינו לקבלת סיוע.'],
+      network:['bad','×','לא הצלחנו להתחבר',"לא הצלחנו להתחבר לשרת. ייתכן שהרשת שממנה אתם גולשים חוסמת את החיבור (למשל רשת של משרד או סינון תוכן). הפרטים שמילאתם לא נמחקו. נסו שוב, או פתחו את הקישור מרשת אחרת, למשל בגלישה סלולרית. אם הבעיה נמשכת, פנו אלינו ונשמח לעזור."],
       error:['bad','×','לא ניתן לאשר את ההצעה','אירעה שגיאה זמנית. נא לנסות שוב בעוד מספר דקות.']
     };
     function show(state){const s=screens[state]||screens.error;content.innerHTML='<div class="icon '+s[0]+'">'+s[1]+'</div><h1>'+s[2]+'</h1><p>'+s[3]+'</p>'}
     async function approve(){
       const token=new URLSearchParams(location.search).get('token');
       if(!token)return show('invalid');
-      try{const response=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});const data=await response.json();show(data.status||'error')}catch{show('error')}
+      try{const response=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});const data=await response.json();show(data.status||'error')}catch(e){show(e&&e.isNetworkBlocked?'network':'error')}
     }
     approve();
   </script>
