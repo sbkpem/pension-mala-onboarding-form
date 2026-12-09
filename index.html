@@ -409,6 +409,7 @@
     </div>
 </div>
 
+<script src="net.js"></script>
 <script src="diagnostics.js" async></script>
 <script>
 const WEBHOOK_URL = 'https://pension-flow-79c43c9f.base44.app/api/apps/684b22e06236d9fe79c43c9f/functions/onboardingWebhook';
@@ -525,7 +526,7 @@ async function handleFileSelect(event) {
         console.error('Upload error:', err);
         textEl.textContent = 'לחצו כאן להעלאת קובץ';
         hintEl.textContent = 'PDF או תמונה (עד 10MB)';
-        alert('שגיאה בהעלאת הקובץ. אנא נסו שוב.');
+        alert(PFNet.msg(err, 'שגיאה בהעלאת הקובץ. אנא נסו שוב.'));
     }
 }
 
@@ -695,7 +696,7 @@ async function submitForm() {
             btn.innerHTML = '✓ שלח טופס';
         }
     } catch (err) {
-        showError('שגיאה בשליחת הטופס. אנא נסו שוב.');
+        showError(PFNet.msg(err, 'שגיאה בשליחת הטופס. אנא נסו שוב.'));
         btn.disabled = false;
         btn.innerHTML = '✓ שלח טופס';
     }
