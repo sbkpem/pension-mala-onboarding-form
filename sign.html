@@ -260,6 +260,7 @@
     </div>
 </div>
 
+<script src="net.js"></script>
 <script>
 const API_BASE = 'https://pension-flow-79c43c9f.base44.app/api/apps/684b22e06236d9fe79c43c9f/functions';
 const GET_DOCS_URL = API_BASE + '/getSigningDocuments';
@@ -356,7 +357,7 @@ async function loadDocuments() {
         show('reviewStep');
         hide('loadingScreen');
     } catch (err) {
-        showError('שגיאה בטעינת המסמכים. אנא נסה שוב.');
+        showError(PFNet.msg(err, 'שגיאה בטעינת המסמכים. אנא נסה שוב.'));
     }
 }
 
@@ -731,7 +732,7 @@ async function submitSignatures() {
         }
     } catch (err) {
         logSigningEvent('error_occurred', 'failure', err.message || 'שגיאה בשליחת החתימות');
-        alert('שגיאה בשליחת החתימות. אנא נסה שוב.');
+        alert(PFNet.msg(err, 'שגיאה בשליחת החתימות. אנא נסה שוב.'));
         btn.disabled = false;
         btn.innerHTML = '✓ שלח את כל החתימות';
     }
